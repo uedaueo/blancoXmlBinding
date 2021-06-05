@@ -37,43 +37,43 @@ import blanco.xml.bind.valueobject.BlancoXmlNode;
 import blanco.xml.bind.valueobject.BlancoXmlPrefixMapping;
 
 /**
- * blancoXmlBinding のバリューオブジェクト表現から XML を生成するためのシリアライザ実装です。
+ * This is a serializer implementation for generating XML from the value object representation of blancoXmlBinding.
  * 
- * このクラスは XML/バリューオブジェクトマッピング (X/Oマッピング) blancoXmlBinding の一部です。
+ * This class is part of the XML/value object mapping (X/O mapping) blancoXmlBinding.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlMarshallerSerializer {
     /**
-     * 内部的に利用する出力用SAXハンドラ<br>
-     * 連結先のストリームは外部でcloseされる必要があります。
+     * SAX handler for output to be used internally.<br>
+     * The concatenated stream needs to be closed externally.
      */
     private TransformerHandler fSaxHandler;
 
     /**
-     * SAXシリアライザを用いた直列化クラスを生成します。
+     * Generates a serialized class using SAX serializer.
      * 
      * @param argHandler
-     *            SAXシリアライザのハンドラ。
+     *            A handler for the SAX serializer.
      */
     public BlancoXmlMarshallerSerializer(final TransformerHandler argHandler) {
         fSaxHandler = argHandler;
     }
 
     /**
-     * 与えられたDocumentをSAXシリアライザへと展開します。
+     * Expands the given Document to the SAX serializer.
      * 
      * @param document
-     *            ドキュメントオブジェクト。
+     *            Document object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     public void serialize(final BlancoXmlDocument document) throws SAXException {
         expandLocator(document);
 
         fSaxHandler.startDocument();
 
-        // プレフィックス・マッピングを展開。
+        // Expands prefix mapping.
         for (final BlancoXmlPrefixMapping prefixMapping : document
                 .getPrefixMappings()) {
             fSaxHandler.startPrefixMapping(BlancoStringUtil
@@ -83,8 +83,8 @@ public class BlancoXmlMarshallerSerializer {
                     .null2Blank(prefixMapping.getPrefix()));
         }
 
-        // 最初の改行。
-        // ポイント: ローカルシステムの改行コードによらずに、\n を出力します。
+        // First line break.
+        // Point: Outputs \n without regard to the newline code of the local system.
         fSaxHandler.characters("\n".toCharArray(), 0, 1);
 
         final int sizeChildNodes = document.getChildNodes().size();
@@ -96,7 +96,7 @@ public class BlancoXmlMarshallerSerializer {
                 expandElement((BlancoXmlElement) objLook);
             } else {
                 throw new IllegalArgumentException(
-                        "BlancoXmlMarshallerSerializer: 想定しない箇所を通過しました。");
+                        "BlancoXmlMarshallerSerializer: It passed through unexpected places.");
             }
         }
 
@@ -104,21 +104,21 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * ロケータを展開します。
+     * Expands a locator.
      * 
      * @param document
-     *            ドキュメントオブジェクト。
+     *            Document object.
      */
     private void expandLocator(final BlancoXmlDocument document) {
         if (document.getLocator() != null) {
             fSaxHandler.setDocumentLocator(new Locator() {
                 public String getPublicId() {
-                    // Locatorの各メソッドはnullを戻す可能性があります。
+                    // Each method of Locator may return null.
                     return document.getLocator().getPublicId();
                 }
 
                 public String getSystemId() {
-                    // Locatorの各メソッドはnullを戻す可能性があります。
+                    // Each method of Locator may return null.
                     return document.getLocator().getSystemId();
                 }
 
@@ -134,12 +134,12 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * DTDを展開します。
+     * Expands the DTD.
      * 
      * @param argDtd
-     *            DTD情報。
+     *            DTD information.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     private void expandDtd(final BlancoXmlDtd argDtd) throws SAXException {
         fSaxHandler.startDTD(argDtd.getName(), argDtd.getPublicId(), argDtd
@@ -148,28 +148,28 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * エレメントを展開します。
+     * Expands an element.
      * 
      * @param element
-     *            エレメント。
+     *            An element.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *            If a SAX exception occurs.
      */
     private void expandElement(final BlancoXmlElement element)
             throws SAXException {
         if (BlancoStringUtil.null2Blank(element.getLocalName()).length() == 0
                 && BlancoStringUtil.null2Blank(element.getQName()).length() == 0) {
             throw new IllegalArgumentException(
-                    "localNameもQNameも指定されていないElementがあります。処理中断します。");
+                    "There is an Element for which neither localName nor QName has been specified. The process will be aborted.");
         }
 
         String qName = element.getQName();
         if (BlancoStringUtil.null2Blank(qName).length() == 0) {
-            // QNameに何も指定されていない場合にはlocalNameの値をセットします。
+            // The value of localName is set if nothing is specified for QName.
             qName = element.getLocalName();
         }
 
-        // アトリビュートについても QNameが無指定の場合には localNameを複写するなどnull対策をほどこします。
+        // Also for attributes, it takes measures to prevent null such as  copying localName if QName is not specified.
         for (int index = 0; index < element.getAtts().size(); index++) {
             final BlancoXmlAttribute attrLook = (BlancoXmlAttribute) element
                     .getAtts().get(index);
@@ -179,23 +179,23 @@ public class BlancoXmlMarshallerSerializer {
             attrLook.setValue(BlancoStringUtil.null2Blank(attrLook.getValue()));
 
             if (BlancoStringUtil.null2Blank(attrLook.getQName()).length() == 0) {
-                // QNameに何も指定されていない場合にはlocalNameの値をセットします。
+                // The value of localName is set if nothing is specified for QName.
                 attrLook.setQName(attrLook.getLocalName());
             }
             if (attrLook.getQName().length() == 0) {
-                // それでもQNameがブランクの場合。
+                // If QName is still blank.
                 throw new IllegalArgumentException(
-                        "アトリビュートのQNameがnullのまま与えられました。localNameからも導出できませんでした。:"
+                        "The QName of the attribute was still null, and could not be derived from localName either.:"
                                 + element.toString());
             }
         }
 
-        // 指定が無い場合にはnullではなく空の文字列を渡す必要がある点に注意。
+        // Note that if it is not specified, an empty string must be passed instead of null.
         fSaxHandler.startElement(BlancoStringUtil.null2Blank(element.getUri()),
                 BlancoStringUtil.null2Blank(element.getLocalName()), qName,
                 new BlancoXmlAttributesImpl(element.getAtts()));
 
-        // 子ノードを展開します。
+        // Expands the child node.
         final int sizeChildNodes = element.getChildNodes().size();
         for (int index = 0; index < sizeChildNodes; index++) {
             final BlancoXmlNode objLook = element.getChildNodes().get(index);
@@ -211,31 +211,31 @@ public class BlancoXmlMarshallerSerializer {
                 expandCdata((BlancoXmlCdata) objLook);
             } else {
                 throw new IllegalArgumentException(
-                        "BlancoXmlMarshallerSerializer: 想定しない箇所を通過しました。");
+                        "BlancoXmlMarshallerSerializer: It passed through unexpected places.");
             }
         }
 
-        // 指定が無い場合にはnullではなく空の文字列を渡す必要がある点に注意。
+        // Note that if it is not specified, an empty string must be passed instead of null.
         fSaxHandler.endElement(BlancoStringUtil.null2Blank(element.getUri()),
                 BlancoStringUtil.null2Blank(element.getLocalName()), qName);
     }
 
     /**
-     * 文字データを展開します。
+     * Expands character data.
      * 
      * @param argCharacters
-     *            文字データ。
+     *            Character data.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *             If a SAX exception occurs.
      */
     private void expandCharacters(final BlancoXmlCharacters argCharacters)
             throws SAXException {
         if (argCharacters == null) {
             throw new IllegalArgumentException(
-                    "expandCharactersの引数にnullが与えられました。");
+                    "The argument of expandCharacters was given as null.");
         }
         if (argCharacters.getValue() == null) {
-            // nullが指定されている場合には "" を代入して例外が発生しないようにします。
+            // Assigns "" to avoid raising an exception if null is specified.
             argCharacters.setValue("");
         }
 
@@ -244,12 +244,12 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * 無視可能な空白データを展開します。
+     * Expands ignorable blank data.
      * 
      * @param argIgnorableWhitespace
-     *            無視可能な空白データ。
+     *            Ignorable blank data.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *            If a SAX exception occurs.
      */
     private void expandIgnorableWhitespace(
             final BlancoXmlIgnorableWhitespace argIgnorableWhitespace)
@@ -259,12 +259,12 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * コメントを展開します。
+     * Expands comments.
      * 
      * @param argComment
-     *            コメントオブジェクト。
+     *            Comment object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *            If a SAX exception occurs.
      */
     private void expandComment(final BlancoXmlComment argComment)
             throws SAXException {
@@ -273,17 +273,17 @@ public class BlancoXmlMarshallerSerializer {
     }
 
     /**
-     * CDATAを展開します。
+     * Expands CDATA.
      * 
      * @param argCdata
-     *            CDATAオブジェクト。
+     *            CDATA object.
      * @throws SAXException
-     *             SAX例外が発生した場合。
+     *            If a SAX exception occurs.
      */
     private void expandCdata(final BlancoXmlCdata argCdata) throws SAXException {
         fSaxHandler.startCDATA();
 
-        // 子ノードを展開します。
+        // Expands the child node.
         final int sizeChildNodes = argCdata.getChildNodes().size();
         for (int index = 0; index < sizeChildNodes; index++) {
             final BlancoXmlNode objLook = argCdata.getChildNodes().get(index);
@@ -297,7 +297,7 @@ public class BlancoXmlMarshallerSerializer {
                 expandComment((BlancoXmlComment) objLook);
             } else {
                 throw new IllegalArgumentException(
-                        "BlancoXmlMarshallerSerializer: 想定しない箇所を通過しました。");
+                        "BlancoXmlMarshallerSerializer: It passed through unexpected places.");
             }
         }
 

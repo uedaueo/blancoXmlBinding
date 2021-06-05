@@ -41,82 +41,82 @@ import blanco.xml.bind.valueobject.BlancoXmlNode;
 import blanco.xml.bind.valueobject.BlancoXmlPrefixMapping;
 
 /**
- * XML から blancoXmlBinding のバリューオブジェクト表現を生成するためのコンテンツハンドラ実装です。
+ * This is a content handler implementation for generating blancoXmlBinding value object representations from XML.
  * 
- * このクラスは XML/バリューオブジェクトマッピング (X/Oマッピング) blancoXmlBinding の一部です。
+ * This class is part of the XML/value object mapping (X/O mapping) blancoXmlBinding.
  * 
- * javax.xml.transform.sax.TransformerHandler の裏返しになります。
+ * It is the flip side of javax.xml.transform.sax.TransformerHandler.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
         LexicalHandler, DTDHandler {
     /**
-     * メモリ効率のためなどに文字列のキャッシュなどを実験しましたが、むしろ悪化しました。<br>
-     * 現時点では小細工はせずに、処理の改善に注力することとします。
+     * We experimented with caching strings for memory efficiency, etc., but it made things worse. <br>
+     * For now, we will focus on improving the processing without doing any tricks.
      * 
-     * 効果のなかった実装は、以下のような Mapをもちいた 文字列共有化。 // private Map<String, String>
+     * An ineffective implementation is string sharing with Map, as shown below.  // private Map<String, String>
      * fStringMap = new HashMap<String, String>();
      */
 
     /**
-     * ルートドキュメントを記憶します。
+     * Memorizes the root document.
      */
     protected final BlancoXmlDocument fDocument = new BlancoXmlDocument();
 
     /**
-     * 現在処理中のポイントを記憶します。
+     * Memorizes the point currently being processed.
      */
     protected final Stack<BlancoXmlNode> fDocumentElementStack = new Stack<BlancoXmlNode>();
 
     /**
-     * コンテントハンドラオブジェクトを新規作成します。
+     * Creates a new content handler obejct.
      */
     public BlancoXmlUnmarshallerContentHandler() {
         fDocumentElementStack.push(fDocument);
     }
 
     /**
-     * ルートドキュメントを取得します。
+     * Gets the root document.
      * 
-     * @return XML ドキュメント。
+     * @return XML document.
      */
     public BlancoXmlDocument getDocument() {
         return fDocument;
     }
 
     // ------------------------------------------------
-    // ここからは ContentHandler のためのメソッド。
+    // It is a methods for ContentHandler from here.
     // ------------------------------------------------
 
     /**
-     * ContentHandler のドキュメント開始イベント。
+     * Start-of-document event of ContentHandler.
      */
     public void startDocument() throws SAXException {
-        // 既にpush済みです。
+        // It has already been pushed.
     }
 
     /**
-     * ContentHandler のドキュメント終了イベント。
+     * End-of-document event of ContentHandler.
      */
     public void endDocument() throws SAXException {
         fDocumentElementStack.pop();
     }
 
     /**
-     * ContentHandler のロケータイベント。
+     * Locator event of ContentHandler.
      * 
      * @param argLocator
-     *            SAX ドキュメントイベントの位置。
+     *            Location of the SAX document event.
      */
     public void setDocumentLocator(final Locator argLocator) {
         final BlancoXmlLocator locator = new BlancoXmlLocator();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlDocument == false) {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: Documentではないものに対して Locatorをセットしようとしました。");
+                    "BlancoXmlUnmarshallerContentHandler: You tried to set a Locator for something that is not Document.");
         }
 
         ((BlancoXmlDocument) objCurrent).setLocator(locator);
@@ -128,12 +128,12 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
     }
 
     /**
-     * ContentHandler の PrefixMapping 開始イベント。
+     * Start-of-PrefixMapping event of ContentHandler.
      * 
      * @param prefix
-     *            名前空間プレフィックス。
+     *            Namespace prefix.
      * @param uri
-     *            プレフィックスがマップされた名前空間 URI。
+     *            The namespace URI to which the prefix is mapped.
      */
     public void startPrefixMapping(final String prefix, final String uri)
             throws SAXException {
@@ -141,45 +141,45 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
         prefixMapping.setPrefix(prefix);
         prefixMapping.setUri(uri);
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently begin processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlDocument) {
             ((BlancoXmlDocument) objCurrent).getPrefixMappings().add(
                     prefixMapping);
         } else if (objCurrent instanceof BlancoXmlElement) {
-            // 要素の場合の startPrefixMapping は無視します。
+            // Ignores startPrefixMapping in the case of elements.
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: Document でも Element でもないものに対して prefixMapping をセットしようとしました。");
+                    "BlancoXmlUnmarshallerContentHandler: You tried to set a prefixMapping for something that is neither a Document nor an Element.");
         }
     }
 
     /**
-     * ContentHandler の PrefixMapping 終了イベント。
+     * End-of-PrefixMapping event of ContentHandler.
      * 
      * @param prefix
-     *            名前空間プレフィックス。
+     *            Namespace prefix.
      */
     public void endPrefixMapping(final String prefix) throws SAXException {
     }
 
     /**
-     * ContentHandler の要素開始イベント。
+     * Start-of-Element event of ContentHandler.
      * 
      * @param uri
-     *            プレフィックスがマップされた名前空間 URI。
+     *            The namespace URI to which the prefix is mapped.
      * @param localName
-     *            ローカル名。
+     *            Local name.
      * @param qName
-     *            プレフィックス付き修飾名。
+     *            A prefixed qualified name.
      * @param atts
-     *            アトリビュート一覧。
+     *            Attribute list.
      */
     public void startElement(final String uri, final String localName,
             final String qName, final Attributes atts) throws SAXException {
         final BlancoXmlElement element = new BlancoXmlElement();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlElement) {
             final BlancoXmlElement elementParent = ((BlancoXmlElement) objCurrent);
@@ -188,29 +188,29 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             ((BlancoXmlDocument) objCurrent).getChildNodes().add(element);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add an Element for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して Elementを追加しようとしました。");
+                            + "].");
         }
 
-        // エレメントをコピーします。
+        // Copies the element.
         element.setUri(uri);
         element.setLocalName(localName);
         element.setQName(qName);
 
-        // アトリビュートのコピーを行います。
+        // Copies the attributes.
         copyAttributes(atts, element);
 
         fDocumentElementStack.push(element);
     }
 
     /**
-     * アトリビュートのコピーを行います。
+     * Copies the attributes.
      * 
      * @param atts
-     *            アトリビュート一覧。
+     *            Attribute list.
      * @param element
-     *            複写先のエレメント。
+     *            An element of destination to copy.
      */
     protected void copyAttributes(final Attributes atts,
             final BlancoXmlElement element) {
@@ -228,14 +228,14 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
     }
 
     /**
-     * ContentHandler の要素終了イベント。
+     * End-of-element event of ContentHandler.
      * 
      * @param uri
-     *            プレフィックスがマップされた名前空間 URI。
+     *            The namespace URI to which the prefix is mapped.
      * @param localName
-     *            ローカル名。
+     *            Local name.
      * @param qName
-     *            プレフィックス付き修飾名。
+     *            A prefixed qualified name.
      */
     public void endElement(final String uri, final String localName,
             final String qName) throws SAXException {
@@ -243,7 +243,7 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
     }
 
     /**
-     * ContentHandler の文字イベント。
+     * Character event of ContentHandler.
      * 
      * @param ch
      * @param start
@@ -253,7 +253,7 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             throws SAXException {
         final BlancoXmlCharacters characters = new BlancoXmlCharacters();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlElement) {
             ((BlancoXmlElement) objCurrent).getChildNodes().add(characters);
@@ -263,16 +263,16 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             ((BlancoXmlDocument) objCurrent).getChildNodes().add(characters);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add Characters for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して Charactersを追加しようとしました。");
+                            + "].");
         }
 
         characters.setValue(new String(ch, start, length));
     }
 
     /**
-     * ContentHandler の無視可能文字イベント。
+     * Ignorable character event of ContentHandler.
      * 
      * @param ch
      * @param start
@@ -282,7 +282,7 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             final int length) throws SAXException {
         final BlancoXmlIgnorableWhitespace ignorableWhitespace = new BlancoXmlIgnorableWhitespace();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlElement) {
             ((BlancoXmlElement) objCurrent).getChildNodes().add(
@@ -295,40 +295,40 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
                     ignorableWhitespace);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add BlancoXmlIgnorableWhitespace for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して BlancoXmlIgnorableWhitespaceを追加しようとしました。");
+                            + "].");
         }
 
         ignorableWhitespace.setValue(new String(ch, start, length));
     }
 
     /**
-     * ContentHandler の processingInstruction イベント。
+     * processingInstruction of ContentHandler.
      * 
      * @param target
      * @param data
      */
     public void processingInstruction(final String target, final String data)
             throws SAXException {
-        // このイベントは現時点での仕様では無視します。
+        // This event will be ignored in the current specification.
     }
 
     /**
-     * ContentHandler の skippedEntity イベント。
+     * skippedEntity of ContentHandler.
      * 
      * @param name
      */
     public void skippedEntity(final String name) throws SAXException {
-        // このイベントは現時点での仕様では無視します。
+        // This event will be ignored in the current specification.
     }
 
     // ------------------------------------------------
-    // ここからは LexicalHandler のためのメソッド。
+    // It is a method for LexicalHandler from here.
     // ------------------------------------------------
 
     /**
-     * LexicalHandler の DTD 開始イベント。
+     * Start-of-DTD event of LexicalHandler.
      * 
      * @param name
      * @param publicId
@@ -338,51 +338,51 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             final String systemId) throws SAXException {
         final BlancoXmlDtd dtd = new BlancoXmlDtd();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlDocument) {
             ((BlancoXmlDocument) objCurrent).getChildNodes().add(dtd);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add BlancoXmlDtd for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して BlancoXmlDtdを追加しようとしました。");
+                            + "].");
         }
     }
 
     /**
-     * LexicalHandler の DTD 終了イベント。
+     * End-of-DTD event of LexicalHandler.
      */
     public void endDTD() throws SAXException {
     }
 
     /**
-     * LexicalHandler の Entity 開始イベント。
+     * Start-of-Entity event of LexicalHandler.
      * 
      * @param name
-     *            エンティティ名。
+     *            Entity name.
      */
     public void startEntity(final String name) throws SAXException {
-        // 現在の仕様では、サポート外です。
+        // This is not supported in the current specification.
     }
 
     /**
-     * LexicalHandler の Entity 終了イベント。
+     * End-of-Entity event of LexicalHandler.
      * 
      * @param name
-     *            エンティティ名。
+     *            Entity name.
      */
     public void endEntity(final String name) throws SAXException {
-        // 現在の仕様では、サポート外です。
+        // This is not supported in the current specification.
     }
 
     /**
-     * LexicalHandler の CDATA 開始イベント。
+     * Start-of-CDATA event of LexicalHandler.
      */
     public void startCDATA() throws SAXException {
         final BlancoXmlCdata cdata = new BlancoXmlCdata();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlElement) {
             final BlancoXmlElement elementParent = ((BlancoXmlElement) objCurrent);
@@ -391,23 +391,23 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             ((BlancoXmlDocument) objCurrent).getChildNodes().add(cdata);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add CDATA for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して CDATAを追加しようとしました。");
+                            + "].");
         }
 
         fDocumentElementStack.push(cdata);
     }
 
     /**
-     * LexicalHandler の CDATA 終了イベント。
+     * End-of-CDATA event of LexicalHandler.
      */
     public void endCDATA() throws SAXException {
         fDocumentElementStack.pop();
     }
 
     /**
-     * LexicalHandler の コメントイベント。
+     * Comment event of LexicalHandler.
      * 
      * @param ch
      * @param start
@@ -417,7 +417,7 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             throws SAXException {
         final BlancoXmlComment comment = new BlancoXmlComment();
 
-        // 現在処理中のオブジェクトを取得します。
+        // Gets the object currently being processed.
         final BlancoXmlNode objCurrent = fDocumentElementStack.peek();
         if (objCurrent instanceof BlancoXmlElement) {
             ((BlancoXmlElement) objCurrent).getChildNodes().add(comment);
@@ -425,26 +425,26 @@ public class BlancoXmlUnmarshallerContentHandler implements ContentHandler,
             ((BlancoXmlDocument) objCurrent).getChildNodes().add(comment);
         } else {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshallerContentHandler: 想定されない型["
+                    "BlancoXmlUnmarshallerContentHandler: You tried to add BlancoXmlComment for an unexpected type["
                             + objCurrent.getClass().getName()
-                            + "]に対して BlancoXmlCommentを追加しようとしました。");
+                            + "].");
         }
 
         comment.setValue(new String(ch, start, length));
     }
 
     // ------------------------------------------------
-    // ここからは DTDHandler のためのメソッド。
+    // It is a method for DTDHandler from here.
     // ------------------------------------------------
 
     public void notationDecl(final String name, final String publicId,
             final String systemId) throws SAXException {
-        // TODO 未実装。
+        // TODO Not implemented.
     }
 
     public void unparsedEntityDecl(final String name, final String publicId,
             final String systemId, final String notationName)
             throws SAXException {
-        // TODO 未実装。
+        // TODO Not implemented.
     }
 }

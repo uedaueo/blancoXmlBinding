@@ -30,25 +30,25 @@ import blanco.xml.bind.valueobject.BlancoXmlElement;
 import blanco.xml.bind.valueobject.BlancoXmlNode;
 
 /**
- * blancoXmlBinding のバリューオブジェクト表現に対する操作支援ユーティリティです。
+ * This is a manipulation support utility for the value object representation of blancoXmlBinding.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlBindingUtil {
     /**
-     * このクラスはインスタンス化はしません。
+     * This class is not instantiated.
      */
     protected BlancoXmlBindingUtil() {
     }
 
     /**
-     * 与えられたドキュメントからエレメントを取得します。
+     * Gets an element from the given document.
      * 
-     * 最初に見つかったエレメントを戻します。
+     * Returns the element found first.
      * 
      * @param argDocument
-     *            検索対象となるドキュメント。
-     * @return (最初に見つかった)エレメント。エレメントが見つからなかった場合にはnullが戻ります。
+     *            A document to be searched.
+     * @return The (first) element found. Returns null if the element is not found.
      */
     public static final BlancoXmlElement getDocumentElement(
             final BlancoXmlDocument argDocument) {
@@ -62,26 +62,26 @@ public class BlancoXmlBindingUtil {
             return (BlancoXmlElement) objLook;
         }
 
-        // ひとつも見つかりませんでした。
+        // Couldn't find any elements.
         return null;
     }
 
     /**
-     * 与えられたエレメントの子ノードからエレメントを取得します。
+     * Gets an element from the child node of the given element.
      * 
-     * 検索に合致した全てのエレメントを戻します。
+     * Returns all elements that match the search.
      * 
      * @param argElement
-     *            検索対象となるエレメント。
+     *            An element to be searched for.
      * @param argTagname
-     *            検索したいタグ名。(ローカル名)
-     * @return 見つかったエレメントのリスト。エレメントが見つからなかった場合には空のListが戻ります。
+     *            The tag name to search for. (local name)
+     * @return A list of found elements. Returns an empty list if no element is found.
      */
     public static final List<blanco.xml.bind.valueobject.BlancoXmlElement> getElementsByTagName(
             final BlancoXmlElement argElement, final String argTagname) {
         if (argElement == null) {
             throw new IllegalArgumentException(
-                    "BlancoXmlBindingUtil.getElementsByTagName: 引数(エレメント)にnullが与えられました。");
+                    "BlancoXmlBindingUtil.getElementsByTagName: The argument (element) was given as null.");
         }
 
         final List<blanco.xml.bind.valueobject.BlancoXmlElement> listResult = new ArrayList<blanco.xml.bind.valueobject.BlancoXmlElement>();
@@ -104,15 +104,15 @@ public class BlancoXmlBindingUtil {
     }
 
     /**
-     * 与えられたエレメントの子ノードからエレメントを取得します。
+     * Gets an element from the child node of the given element.
      * 
-     * 最初に見つかったエレメントを戻します。複数のエレメントが合致したとしても２つ目以降は無視されます。
+     * Returns the element found first. The second and subsequent are ignored if more than one element matches.
      * 
      * @param argElement
-     *            検索対象となるエレメント。
+     *            An element to be searched for.
      * @param argTagname
-     *            検索したいタグ名。(ローカル名)
-     * @return 最初に見つかったエレメント。エレメントが見つからなかった場合にはnullが戻ります。
+     *            The tag name to search for. (local name)
+     * @return The element found first. Returns null if the element is not found.
      */
     public static final BlancoXmlElement getElement(
             final BlancoXmlElement argElement, final String argTagname) {
@@ -130,23 +130,23 @@ public class BlancoXmlBindingUtil {
             }
         }
 
-        // ひとつも見つかりませんでした。
+        // Couldn't find any elements.
         return null;
     }
 
     /**
-     * 選択されたノード(エレメントでも可)から文字列を取得します。
+     * Gets a string from a selected node (or element).
      * 
-     * あるノードにぶらさがっている全てのテキストデータを取得する場合に利用します。
+     * This is used to retrieve all text data hanging on a node.
      * 
      * @param argElement
-     *            対象とするターゲットエレメント
-     * @return 取得されたテキスト文字列。取得されなかった場合にはnullが戻ります。
+     *            Target element.
+     * @return Text string to be retrieved. Returns null if it is not retrieved.
      */
     public static final String getTextContent(final BlancoXmlElement argElement) {
         if (argElement == null) {
             throw new IllegalArgumentException(
-                    "ノードからテキストを取得するメソッドにnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from a node was given as null. Please try to give it a non-null value.");
         }
 
         final StringBuffer result = new StringBuffer();
@@ -166,7 +166,7 @@ public class BlancoXmlBindingUtil {
                 result.append(getTextContent(cdataLook));
                 isProcessed = true;
             }
-            // BlancoXmlIgnorableWhitespace は処理対象からはずします。
+            // BlancoXmlIgnorableWhitespace is not be processed.
         }
 
         if (isProcessed == false) {
@@ -177,23 +177,23 @@ public class BlancoXmlBindingUtil {
     }
 
     /**
-     * エレメントから指定のタグ名の文字列を読み込みます。
+     * Reads a string of the specified tag name from an element.
      * 
      * @param elementTarget
-     *            対象とするターゲットエレメント
+     *            Target element.
      * @param tagName
-     *            タグ名
-     * @return 取得されたテキスト文字列。取得されなかった場合にはnullが戻ります。
+     *            Tag name.
+     * @return Text string to be retrieved. Returns null if it is not retrieved.
      */
     public static final String getTextContent(
             final BlancoXmlElement elementTarget, final String tagName) {
         if (elementTarget == null) {
             throw new IllegalArgumentException(
-                    "エレメントからテキストを取得するメソッドにエレメントとしてnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the element was given null as the element. Please try to give it a non-null value.");
         }
         if (tagName == null) {
             throw new IllegalArgumentException(
-                    "エレメントからテキストを取得するメソッドにタグ名としてnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the element was given null as the tag name. Please try to give it a non-null value.");
         }
 
         final StringBuffer result = new StringBuffer();
@@ -221,7 +221,7 @@ public class BlancoXmlBindingUtil {
                         result.append(getTextContent(cdataLook));
                         isProcessed = true;
                     }
-                    // BlancoXmlIgnorableWhitespace は処理対象からはずします。
+                    // BlancoXmlIgnorableWhitespace is not be processed.
                 }
             }
         }
@@ -234,16 +234,16 @@ public class BlancoXmlBindingUtil {
     }
 
     /**
-     * 与えられた CDATA からテキストを読み出します。
+     * Reads the text from the given CDATA.
      * 
      * @param argCdata
-     *            CDATA。
-     * @return テキスト。
+     *            CDATA.
+     * @return The text.
      */
     public static final String getTextContent(final BlancoXmlCdata argCdata) {
         if (argCdata == null) {
             throw new IllegalArgumentException(
-                    "CDATAからテキストを取得するメソッドにnullが与えられました。null以外の値を与えるようにしてください。");
+                    "The method to get the text from the CDATA was given null. Please try to give it a non-null value.");
         }
 
         final StringBuffer result = new StringBuffer();
@@ -266,7 +266,7 @@ public class BlancoXmlBindingUtil {
                 }
                 isProcessed = true;
             }
-            // BlancoXmlIgnorableWhitespace は処理対象からはずします。
+            // BlancoXmlIgnorableWhitespace is not be processed.
         }
 
         if (isProcessed == false) {
@@ -277,13 +277,13 @@ public class BlancoXmlBindingUtil {
     }
 
     /**
-     * エレメントから与えられたQNameによるアトリビュート値を取得します。
+     * Gets the attribute value by QName given by the element.
      * 
      * @param argElement
-     *            エレメント。
+     *            An element.
      * @param argQName
-     *            名前。
-     * @return アトリビュート値。
+     *            The name.
+     * @return An Attribute value.
      */
     public static final String getAttribute(final BlancoXmlElement argElement,
             final String argQName) {
@@ -294,7 +294,7 @@ public class BlancoXmlBindingUtil {
             }
         }
 
-        // 発見できませんでした。
+        // Couldn't find it.
         return null;
     }
 }

@@ -33,7 +33,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      * フィールド: [atts]。
      * デフォルト: [new java.util.ArrayList&lt;blanco.xml.bind.valueobject.BlancoXmlAttribute&gt;()]。
      */
-    private List<blanco.xml.bind.valueobject.BlancoXmlAttribute> fAtts = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlAttribute>();
+    private List<BlancoXmlAttribute> fAtts = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlAttribute>();
 
     /**
      * 子ノードのリスト。
@@ -41,7 +41,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      * フィールド: [childNodes]。
      * デフォルト: [new java.util.ArrayList&lt;blanco.xml.bind.valueobject.BlancoXmlNode&gt;()]。
      */
-    private List<blanco.xml.bind.valueobject.BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
+    private List<BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
 
     /**
      * フィールド [uri] の値を設定します。
@@ -116,7 +116,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      *
      * @param argAtts フィールド[atts]に設定する値。
      */
-    public void setAtts(final List<blanco.xml.bind.valueobject.BlancoXmlAttribute> argAtts) {
+    public void setAtts(final List<BlancoXmlAttribute> argAtts) {
         fAtts = argAtts;
     }
 
@@ -128,7 +128,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      *
      * @return フィールド[atts]から取得した値。
      */
-    public List<blanco.xml.bind.valueobject.BlancoXmlAttribute> getAtts() {
+    public List<BlancoXmlAttribute> getAtts() {
         return fAtts;
     }
 
@@ -139,7 +139,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      *
      * @param argChildNodes フィールド[childNodes]に設定する値。
      */
-    public void setChildNodes(final List<blanco.xml.bind.valueobject.BlancoXmlNode> argChildNodes) {
+    public void setChildNodes(final List<BlancoXmlNode> argChildNodes) {
         fChildNodes = argChildNodes;
     }
 
@@ -151,7 +151,7 @@ public class BlancoXmlElement extends BlancoXmlNode {
      *
      * @return フィールド[childNodes]から取得した値。
      */
-    public List<blanco.xml.bind.valueobject.BlancoXmlNode> getChildNodes() {
+    public List<BlancoXmlNode> getChildNodes() {
         return fChildNodes;
     }
 
@@ -208,25 +208,9 @@ public class BlancoXmlElement extends BlancoXmlNode {
         target.fQName = this.fQName;
         // Name: fAtts
         // Type: java.util.List
-        if (this.fAtts != null) {
-            final java.util.Iterator<blanco.xml.bind.valueobject.BlancoXmlAttribute> iterator = this.fAtts.iterator();
-            for (; iterator.hasNext();) {
-                blanco.xml.bind.valueobject.BlancoXmlAttribute loopSource = iterator.next();
-                blanco.xml.bind.valueobject.BlancoXmlAttribute loopTarget = null;
-                // フィールド[generics]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlAttribute]です。
-                target.fAtts.add(loopTarget);
-            }
-        }
+        // フィールド[fAtts]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlAttribute]です。
         // Name: fChildNodes
         // Type: java.util.List
-        if (this.fChildNodes != null) {
-            final java.util.Iterator<blanco.xml.bind.valueobject.BlancoXmlNode> iterator = this.fChildNodes.iterator();
-            for (; iterator.hasNext();) {
-                blanco.xml.bind.valueobject.BlancoXmlNode loopSource = iterator.next();
-                blanco.xml.bind.valueobject.BlancoXmlNode loopTarget = null;
-                // フィールド[generics]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlNode]です。
-                target.fChildNodes.add(loopTarget);
-            }
-        }
+        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
     }
 }

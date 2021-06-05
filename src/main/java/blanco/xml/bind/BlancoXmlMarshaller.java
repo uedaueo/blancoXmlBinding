@@ -37,41 +37,41 @@ import blanco.commons.util.BlancoStringUtil;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 
 /**
- * blancoXmlBinding のバリューオブジェクト表現から XML を生成するためのクラスです。
+ * This is a class for generating XML from the value object representation of blancoXmlBinding.
  * 
- * このクラスは XML/バリューオブジェクトマッピング (X/Oマッピング) blancoXmlBinding の一部です。
+ * This class is part of the XML/value object mapping (X/O mapping) blancoXmlBinding.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlMarshaller {
     /**
-     * 内部的に利用する出力用SAXハンドラ
+     * SAX handler for output to be used internally.
      * 
-     * 連結先のストリームは外部でcloseなどの処理が実施される必要があります。
+     * The concatenated stream needs to be closed or otherwise processed externally.
      */
     private TransformerHandler fSaxHandler;
 
     /**
-     * JavaオブジェクトからXMLを生成します。
+     * Generates XML from Java objects.
      * 
      * @param document
-     *            blancoXmlとしてのオブジェクト。
+     *            An object as blancoXml.
      * @param outFile
-     *            XML出力先ファイル。
+     *            Output XML file.
      */
     public void marshal(final BlancoXmlDocument document, final File outFile) {
         if (document == null) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshaller#marshal: 入力 XML ドキュメントに null が渡されました。");
+                    "BlancoXmlMarshaller#marshal: The input XML document was given as null.");
         }
         if (outFile == null) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshaller#marshal: 出力先 XML ファイルに null が渡されました。");
+                    "BlancoXmlMarshaller#marshal: The output XML file was given as null.");
         }
         if (outFile.exists()) {
             if (outFile.canWrite() == false) {
-                throw new IllegalArgumentException("出力先 XML ファイル["
-                        + outFile.getName() + "]は書き込むことができません。");
+                throw new IllegalArgumentException("The output XML file["
+                        + outFile.getName() + "] cannot be written.");
             }
         }
 
@@ -87,22 +87,21 @@ public class BlancoXmlMarshaller {
             }
         } catch (IOException ex) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshaller#marshal: ファイル出力に失敗しました。"
+                    "BlancoXmlMarshaller#marshal: Failed to output file."
                             + ex.toString(), ex);
         }
     }
 
     /**
-     * JavaオブジェクトからXMLを生成します。
+     * Generates XML from Java objects.
      * 
-     * 参考:
-     * http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/Marshaller
-     * .html
+     * Reference:
+     * http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/Marshaller.html
      * 
      * @param document
-     *            blancoXmlとしてのオブジェクト。
+     *            An object as blancoXml.
      * @param outStream
-     *            XML出力先ストリーム。
+     *            XML output destination stream.
      */
     public void marshal(final BlancoXmlDocument document,
             final OutputStream outStream) {
@@ -120,7 +119,7 @@ public class BlancoXmlMarshaller {
             }
         } catch (TransformerConfigurationException e) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshaller#marshal: トランスフォーマーハンドラ生成に失敗しました。: "
+                    "BlancoXmlMarshaller#marshal: Failed to generate transformer handler.: "
                             + e.toString(), e);
         }
 
@@ -130,11 +129,11 @@ public class BlancoXmlMarshaller {
             new BlancoXmlMarshallerSerializer(fSaxHandler).serialize(document);
         } catch (SAXException e) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshaller#marshal: オブジェクトから XML への変換過程で例外が発生しました。: "
+                    "BlancoXmlMarshaller#marshal: An exception has occurred during the object to XML conversion process.: "
                             + e.toString(), e);
         }
 
-        // 最後にハンドラを開放します。
+        // Finally, releases the handler.
         fSaxHandler = null;
     }
 }

@@ -27,48 +27,48 @@ import blanco.commons.util.BlancoStringUtil;
 import blanco.xml.bind.valueobject.BlancoXmlAttribute;
 
 /**
- * blancoXmlBinding で利用されるアトリビュート実装です。
+ * This is the attribute implementation used by blancoXmlBinding.
  * 
- * このクラスは XML/バリューオブジェクトマッピング (X/Oマッピング) blancoXmlBinding の一部です。
+ * This class is part of the XML/value object mapping (X/O mapping) blancoXmlBinding.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlAttributesImpl implements Attributes {
     /**
-     * 実際のアトリビュートのリスト。
+     * A list of actual attributes.
      */
     private List<BlancoXmlAttribute> fAttrs = null;
 
     /**
-     * アトリビュート実装のインスタンスを生成します。
+     * Generates an instance of the attribute implementation.
      * 
      * @param attrs
-     *            アトリビュートのリスト。
+     *            The list of attributes.
      */
     public BlancoXmlAttributesImpl(final List<BlancoXmlAttribute> attrs) {
         if (attrs == null) {
             throw new IllegalArgumentException(
-                    "BlancoXmlMarshallerAttributesImplのコンストラクタにnullの引数が与えられました。");
+                    "The constructor of BlancoXmlMarshallerAttributesImpl was given a null argument.");
         }
 
         fAttrs = attrs;
     }
 
     /**
-     * リスト内にある属性の数を返します。
+     * Returns the number of attributes in the list.
      * 
-     * @return 属性の数。
+     * @return The number of attributes.
      */
     public int getLength() {
         return fAttrs.size();
     }
 
     /**
-     * 属性の名前空間URI を検索します。
+     * Searches for the namespace URI of an attribute.
      * 
      * @param index
-     *            属性インディックス。
-     * @return 名前空間URI。
+     *            Attribute index.
+     * @return Namespace URI.
      */
     public String getURI(int index) {
         final BlancoXmlAttribute attribute = getAttr(index);
@@ -80,11 +80,11 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性のローカル名を検索します。
+     * Searches for the local name of an attribute.
      * 
      * @param index
-     *            属性インディックス。
-     * @return ローカル名。
+     *            Attribute index.
+     * @return Local name.
      */
     public String getLocalName(int index) {
         final BlancoXmlAttribute attribute = getAttr(index);
@@ -96,11 +96,11 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の XML 1.0 修飾名を検索します。
+     * Searches for XML 1.0 qualified name for attributes.
      * 
      * @param index
-     *            属性インディックス。
-     * @return 修飾名。
+     *            Attribute index.
+     * @return Qualified name.
      */
     public String getQName(int index) {
         final BlancoXmlAttribute attribute = getAttr(index);
@@ -110,7 +110,7 @@ public class BlancoXmlAttributesImpl implements Attributes {
 
         final String qName = BlancoStringUtil.null2Blank(attribute.getQName());
         if (qName.length() == 0) {
-            // qNameに値が指定されていない場合にはlocalNameを戻します。
+            // Returns localName if no value is specified for qName.
             return getLocalName(index);
         }
 
@@ -118,11 +118,11 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の型を検索します。
+     * Searches for the type of an attribute.
      * 
      * @param index
-     *            属性インディックス。
-     * @return 属性の型。
+     *            Attribute index.
+     * @return The type of an attribute.
      */
     public String getType(int index) {
         final BlancoXmlAttribute attribute = getAttr(index);
@@ -134,11 +134,11 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の値を検索します。
+     * Searches for the value of an attribute.
      * 
      * @param index
-     *            属性インディックス。
-     * @return 属性の値。
+     *            Attribute index.
+     * @return The value of an attribute.
      */
     public String getValue(int index) {
         final BlancoXmlAttribute attribute = getAttr(index);
@@ -150,13 +150,13 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性のインデックスを検索します。
+     * Searches for the index of an attribute.
      * 
      * @param uri
-     *            名前空間URI。
+     *            Namespace URI.
      * @param localName
-     *            ローカル名。
-     * @return 属性インデックス。リスト内に該当する属性が存在しない場合は -1。
+     *            Local name.
+     * @return Attribute index. Returns -1 if the corresponding attribute does not exist in the list.
      */
     public int getIndex(final String uri, final String localName) {
         final int attrSize = fAttrs.size();
@@ -170,16 +170,16 @@ public class BlancoXmlAttributesImpl implements Attributes {
             }
         }
 
-        // 発見できませんでした。
+        // Couldn't find it.
         return -1;
     }
 
     /**
-     * 属性のインデックスを検索します。
+     * Searches for the index of an attribute.
      * 
      * @param qName
-     *            修飾名。
-     * @return 属性インデックス。リスト内に該当する属性が存在しない場合は -1。
+     *            Qualified name.
+     * @return Attribute index. Returns -1 if the corresponding attribute does not exist in the list.
      */
     public int getIndex(final String qName) {
         final int attrSize = fAttrs.size();
@@ -191,23 +191,23 @@ public class BlancoXmlAttributesImpl implements Attributes {
             }
         }
 
-        // 発見できませんでした。
+        // Couldn't find it.
         return -1;
     }
 
     /**
-     * 属性の型を検索します。
+     * Searches for the type of an attribute.
      * 
      * @param uri
-     *            名前空間URI。
+     *            Namespace URI.
      * @param localName
-     *            ローカル名。
-     * @return 属性の型。
+     *            Local name.
+     * @return The type of an attribute.
      */
     public String getType(final String uri, final String localName) {
         final BlancoXmlAttribute attrFound = findByUriLocalName(uri, localName);
         if (attrFound == null) {
-            // 発見できませんでした。
+            // Couldn't find it.
             return null;
         }
 
@@ -215,16 +215,16 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の型を検索します。
+     * Searches for the type of an attribute.
      * 
      * @param qName
-     *            修飾名。
-     * @return 属性の型。
+     *            Qualified name.
+     * @return The type of an attribute.
      */
     public String getType(final String qName) {
         final BlancoXmlAttribute attrFound = findByQName(qName);
         if (attrFound == null) {
-            // 発見できませんでした。
+            // Couldn't find it.
             return null;
         }
 
@@ -232,18 +232,18 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の値を検索します。
+     * Searches for the value of an attribute.
      * 
      * @param uri
-     *            名前空間URI。
+     *            Namespace URI.
      * @param localName
-     *            ローカル名。
-     * @return 属性の値。
+     *            Local name.
+     * @return The value of an attribute.
      */
     public String getValue(final String uri, final String localName) {
         final BlancoXmlAttribute attrFound = findByUriLocalName(uri, localName);
         if (attrFound == null) {
-            // 発見できませんでした。
+            // Couldn't find it.
             return null;
         }
 
@@ -251,16 +251,16 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 属性の値を検索します。
+     * Searches for the value of an attribute.
      * 
      * @param qName
-     *            修飾名。
-     * @return 属性の値。
+     *            Qualified name.
+     * @return The value of an attribute.
      */
     public String getValue(final String qName) {
         final BlancoXmlAttribute attrFound = findByQName(qName);
         if (attrFound == null) {
-            // 発見できませんでした。
+            // Couldn't find it.
             return null;
         }
 
@@ -268,22 +268,22 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 特別に用意している、内部を暴露するためのメソッド。
+     * A specially prepared method for exposing the internals.
      * 
-     * 通常は、このメソッドは利用しません。
+     * Normally, this method is not used.
      * 
-     * @return 属性リスト。
+     * @return Attribute list.
      */
     public List<BlancoXmlAttribute> getList() {
         return fAttrs;
     }
 
     /**
-     * 指定のインディックスにある属性を取得します。
+     * Gets the attribute in the specified index.
      * 
      * @param index
-     *            属性インディックス。
-     * @return 属性。指定のindexが範囲外の場合はnull。
+     *            Attribute index.
+     * @return An attribute. Returns null if the specified index is out of range.
      */
     private BlancoXmlAttribute getAttr(int index) {
         if (index >= fAttrs.size()) {
@@ -294,13 +294,13 @@ public class BlancoXmlAttributesImpl implements Attributes {
     }
 
     /**
-     * 名前空間URIとローカル名を用いて属性を検索します。
+     * Searches for an attribute using namespace URI and local name.
      * 
      * @param uri
-     *            名前空間URI。
+     *            Namespace URI.
      * @param localName
-     *            ローカル名。
-     * @return 属性。
+     *            Local name.
+     * @return An attribute.
      */
     private BlancoXmlAttribute findByUriLocalName(final String uri,
             final String localName) {
@@ -315,16 +315,16 @@ public class BlancoXmlAttributesImpl implements Attributes {
             }
         }
 
-        // 発見できませんでした。
+        // Couldn't find it.
         return null;
     }
 
     /**
-     * 修飾名を用いて属性を検索します。
+     * Searches for an attribute using thier qualified name.
      * 
      * @param qName
-     *            修飾名。
-     * @return 属性。
+     *            Qualified name.
+     * @return An attribute.
      */
     private BlancoXmlAttribute findByQName(final String qName) {
         final int attrSize = fAttrs.size();
@@ -336,7 +336,7 @@ public class BlancoXmlAttributesImpl implements Attributes {
             }
         }
 
-        // 発見できませんでした。
+        // Couldn't find it.
         return null;
     }
 }

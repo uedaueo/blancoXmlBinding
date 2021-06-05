@@ -12,7 +12,7 @@ public class BlancoXmlCdata extends BlancoXmlNode {
      * フィールド: [childNodes]。
      * デフォルト: [new java.util.ArrayList&lt;blanco.xml.bind.valueobject.BlancoXmlNode&gt;()]。
      */
-    private List<blanco.xml.bind.valueobject.BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
+    private List<BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
 
     /**
      * フィールド [childNodes] の値を設定します。
@@ -21,7 +21,7 @@ public class BlancoXmlCdata extends BlancoXmlNode {
      *
      * @param argChildNodes フィールド[childNodes]に設定する値。
      */
-    public void setChildNodes(final List<blanco.xml.bind.valueobject.BlancoXmlNode> argChildNodes) {
+    public void setChildNodes(final List<BlancoXmlNode> argChildNodes) {
         fChildNodes = argChildNodes;
     }
 
@@ -33,7 +33,7 @@ public class BlancoXmlCdata extends BlancoXmlNode {
      *
      * @return フィールド[childNodes]から取得した値。
      */
-    public List<blanco.xml.bind.valueobject.BlancoXmlNode> getChildNodes() {
+    public List<BlancoXmlNode> getChildNodes() {
         return fChildNodes;
     }
 
@@ -77,14 +77,6 @@ public class BlancoXmlCdata extends BlancoXmlNode {
 
         // Name: fChildNodes
         // Type: java.util.List
-        if (this.fChildNodes != null) {
-            final java.util.Iterator<blanco.xml.bind.valueobject.BlancoXmlNode> iterator = this.fChildNodes.iterator();
-            for (; iterator.hasNext();) {
-                blanco.xml.bind.valueobject.BlancoXmlNode loopSource = iterator.next();
-                blanco.xml.bind.valueobject.BlancoXmlNode loopTarget = null;
-                // フィールド[generics]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlNode]です。
-                target.fChildNodes.add(loopTarget);
-            }
-        }
+        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
     }
 }

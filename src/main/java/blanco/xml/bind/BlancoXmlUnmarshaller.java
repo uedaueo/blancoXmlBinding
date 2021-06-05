@@ -41,35 +41,35 @@ import org.xml.sax.helpers.XMLReaderFactory;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 
 /**
- * XML から blancoXmlBinding バリューオブジェクト表現を生成するためのクラスです。
+ * A class to generate blancoXmlBinding value object repsresentations from XML.
  * 
- * このクラスは XML/バリューオブジェクトマッピング (X/Oマッピング) blancoXmlBinding の一部です。
+ * This class is part of the XML/value object mapping (X/O mapping) blancoXmlBinding.
  * 
  * @author IGA Tosiki
  */
 public class BlancoXmlUnmarshaller {
     /**
-     * XMLからJavaオブジェクトを生成します。
+     * Generates a Java object from XML.
      * 
      * 参考: http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/
      * Unmarshaller.html
      * 
      * @param fileInput
-     *            XMLファイル。
-     * @return blancoXmlとしてのオブジェクト。
+     *           XML file.
+     * @return An object as blancoXml.
      */
     public BlancoXmlDocument unmarshal(final File fileInput) {
         if (fileInput.exists() == false) {
-            throw new IllegalArgumentException("ファイル["
-                    + fileInput.getAbsolutePath() + "]は見つかりません。");
+            throw new IllegalArgumentException("File["
+                    + fileInput.getAbsolutePath() + "] is not found.");
         }
         if (fileInput.isDirectory()) {
-            throw new IllegalArgumentException("ファイル["
-                    + fileInput.getAbsolutePath() + "]は実際にはディレクトリです。");
+            throw new IllegalArgumentException("File["
+                    + fileInput.getAbsolutePath() + "] is actually a directory.");
         }
         if (fileInput.canRead() == false) {
-            throw new IllegalArgumentException("ファイル["
-                    + fileInput.getAbsolutePath() + "]は読み込むことができません。");
+            throw new IllegalArgumentException("File["
+                    + fileInput.getAbsolutePath() + "] cannot be read.");
         }
 
         InputStream inStream = null;
@@ -79,7 +79,7 @@ public class BlancoXmlUnmarshaller {
 
             return unmarshal(inStream);
         } catch (IOException e) {
-            throw new IllegalArgumentException("処理中に入出力例外が発生しました。: "
+            throw new IllegalArgumentException("An I/O exception has occurred during processing.: "
                     + e.toString(), e);
         } finally {
             if (inStream != null) {
@@ -87,44 +87,44 @@ public class BlancoXmlUnmarshaller {
                     inStream.close();
                 } catch (IOException e) {
                     throw new IllegalArgumentException(
-                            "入力ストリームのクローズ処理中に入出力例外が発生しました。: " + e.toString(), e);
+                            "An I/O exception has occurred during the input stream closing process.: " + e.toString(), e);
                 }
             }
         }
     }
 
     /**
-     * XMLからJavaオブジェクトを生成します。
+     * Generates a Java object from XML.
      * 
-     * 参考: http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/
+     * Reference: http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/
      * Unmarshaller.html
      * 
      * @param inStream
-     *            XML入力ストリーム。
-     * @return blancoXmlとしてのオブジェクト。
+     *            XML input stream.
+     * @return An object as blancoXml
      */
     public BlancoXmlDocument unmarshal(final InputStream inStream) {
         if (inStream == null) {
             throw new IllegalArgumentException(
-                    "BlancoXmlUnmarshaller#unmarshal: 入力ストリームに null が与えられました。");
+                    "BlancoXmlUnmarshaller#unmarshal: The input stream was given null.");
         }
 
         final BlancoXmlUnmarshallerContentHandler handler = new BlancoXmlUnmarshallerContentHandler();
 
         try {
-            // XMLパーサの設定をコントロールしたいので、XMLReaderを優先して利用。
+            // We want to control the settings of the XML parser, so we prioritize using XMLReader.
             XMLReader reader = null;
             try {
                 reader = XMLReaderFactory.createXMLReader();
             } catch (SAXException e) {
                 Logger.getLogger("blanco.xml.bind").fine(
-                        "XMLReader の取得に失敗しました: " + e.toString());
+                        "Failed to get XMLReader: " + e.toString());
 
-                // 環境によっては(JDK 1.4.2で稀に?) XMLReaderの取得に失敗する場合があります。
+                // In some environments (rare in JDK 1.4.2?), the XMLReader may fail to be retrieved.
 
-                // XMLReaderFactory.createXMLReader() 呼び出し時に、
-                // org.xml.sax.SAXException: System property org.xml.sax.driver
-                // not specified が発生することが確認されています。
+                // When calling XMLReaderFactory.createXMLReader(),
+                // "org.xml.sax.SAXException: System property org.xml.sax.driver not specified"
+                // has been observed.
                 final SAXResult result = new SAXResult(handler);
                 result.setHandler(handler);
                 result.setLexicalHandler(handler);
@@ -135,33 +135,34 @@ public class BlancoXmlUnmarshaller {
                     return handler.getDocument();
 
                 } catch (TransformerException e2) {
-                    throw new IllegalArgumentException("処理中に XML 解析例外が発生しました。"
+                    throw new IllegalArgumentException("An XML parsing exception has occurred during processing."
                             + e2.toString(), e2);
                 }
             }
 
-            // XMLReaderを無事に取得できた場合には、こちらを通ります。
+            //  It will go through here if XMLReader is obtained successfully.
 
             try {
-                // 外部のDTDを読み込まなくするための呪文。
+                // A "magic" to prevent external DTDs from being read.
                 reader
                         .setFeature(
                                 "http://apache.org/xml/features/nonvalidating/load-external-dtd",
                                 false);
             } catch (SAXNotRecognizedException e) {
                 Logger.getLogger("blanco.xml.bind").finest(
-                        "外部 DTD を読み込まなくするための設定の実施中に例外が発生しました: " + e.toString());
+                        "An exception has occurred during the implementation of the setting to disable reading of external DTDs: " + e.toString());
             }
 
             reader.setContentHandler(handler);
             reader.setDTDHandler(handler);
-            // コメントを処理するためにプロパティを設定。
+            // Sets properties to handle comments.
             reader.setProperty("http://xml.org/sax/properties/lexical-handler",
                     handler);
 
-            // DTD 宣言は現在は処理していません。
-            // これは、現在の処理範囲を javax.xml.transform.sax.TransformerHandler
-            // と限定しているためです。
+            // DTD declarations are not currently processed.
+            // This is because the current processing scope is limited to
+            // javax.xml.transform.sax.TransformerHandler.
+            
             // reader.setProperty(
             // "http://xml.org/sax/properties/declaration-handler",
             // handler);
@@ -170,10 +171,10 @@ public class BlancoXmlUnmarshaller {
             return handler.getDocument();
 
         } catch (SAXException e) {
-            throw new IllegalArgumentException("処理中に XML 解析例外が発生しました。: "
+            throw new IllegalArgumentException("An XML parsing exception has occurred during processing.: "
                     + e.toString(), e);
         } catch (IOException e) {
-            throw new IllegalArgumentException("処理中に入出力例外が発生しました。: "
+            throw new IllegalArgumentException("An I/O exception has occurred during processing.: "
                     + e.toString(), e);
         } finally {
             if (inStream != null) {
@@ -181,7 +182,7 @@ public class BlancoXmlUnmarshaller {
                     inStream.close();
                 } catch (IOException e) {
                     throw new IllegalArgumentException(
-                            "入力ストリームのクローズ処理中に入出力例外が発生しました。: " + e.toString(), e);
+                            "An I/O exception has occurred during the input stream closing process.: " + e.toString(), e);
                 }
             }
         }

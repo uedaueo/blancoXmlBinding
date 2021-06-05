@@ -29,8 +29,8 @@ import blanco.xml.bind.valueobject.BlancoXmlElement;
 
 public class BlancoXmlMarshaller3Test extends TestCase {
     /**
-     * 簡単に試したところ Eclipse 3.1.1のデフォルト値で 80000件程度が限界。<br>
-     * 2006.05.03 XMLファイル化された際のサイズは 6,617,914 バイト (JDK 1.4.2ベース)
+     * A quick test showed that the limit was about 80,000 with the default value of Eclipse 3.1.1. <br>
+     * May 3rd, 2006: The size of the XML file is 6,617,914 bytes (based on JDK 1.4.2).
      */
     private static final int COUNT = 80000;
 
@@ -46,7 +46,7 @@ public class BlancoXmlMarshaller3Test extends TestCase {
         final BlancoXmlAttribute attr = new BlancoXmlAttribute();
         element.getAtts().add(attr);
         attr.setQName("abc");
-        attr.setValue("巨大データの試験");
+        attr.setValue("Huge data testing");
         attr.setType("CDATA");
 
         final BlancoXmlElement element2 = new BlancoXmlElement();
@@ -54,7 +54,7 @@ public class BlancoXmlMarshaller3Test extends TestCase {
         element2.setQName("ITEMS");
 
         final BlancoXmlCharacters characters = new BlancoXmlCharacters();
-        characters.setValue("これは値です。");
+        characters.setValue("This is a value.");
 
         element2.getChildNodes().add(characters);
 
@@ -69,29 +69,28 @@ public class BlancoXmlMarshaller3Test extends TestCase {
             attrChild.setValue("" + index);
 
             final BlancoXmlCharacters charactersChild = new BlancoXmlCharacters();
-            charactersChild.setValue("大量データのうち" + index + "番目のデータです。");
+            charactersChild.setValue("This is the " + index + "th data out of a large amount of data.");
             elementChild.getChildNodes().add(charactersChild);
         }
 
-        System.out.println("データ構造構築完了。");
+        System.out.println("Data structure construction completed.");
 
         new File("./tmp").mkdirs();
         new BlancoXmlMarshaller().marshal(document, new File(
                 "./tmp/BlancoXmlMarshaller3Test.xml"));
 
-        System.out.println("データ構造保存完了。");
+        System.out.println("Data structure saving completed.");
 
-        // 以前の情報は破棄します。
+        // Previous information will be discarded.
         document = null;
 
-        // 読み込みの際には詳細なデータが付与されているので、
-        // 書き込みができたとしても読み込みができない場合がある点に注意。
+        // Note that detailed data is given when reading, so even if you can write, you may not be able to read.
 
         @SuppressWarnings("unused")
         final BlancoXmlDocument documentRead = new BlancoXmlUnmarshaller()
                 .unmarshal(new File("./tmp/BlancoXmlMarshaller3Test.xml"));
         // System.out.println(documentRead);
 
-        System.out.println("データ構造読込完了。");
+        System.out.println("Data structure reading completed.");
     }
 }

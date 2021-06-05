@@ -12,7 +12,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      * フィールド: [childNodes]。
      * デフォルト: [new java.util.ArrayList&lt;blanco.xml.bind.valueobject.BlancoXmlNode&gt;()]。
      */
-    private List<blanco.xml.bind.valueobject.BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
+    private List<BlancoXmlNode> fChildNodes = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlNode>();
 
     /**
      * ロケーション。
@@ -27,7 +27,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      * フィールド: [prefixMappings]。
      * デフォルト: [new java.util.ArrayList&lt;blanco.xml.bind.valueobject.BlancoXmlPrefixMapping&gt;()]。
      */
-    private List<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping> fPrefixMappings = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping>();
+    private List<BlancoXmlPrefixMapping> fPrefixMappings = new java.util.ArrayList<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping>();
 
     /**
      * XML のバージョン。1.1 などを指定。
@@ -50,7 +50,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      *
      * @param argChildNodes フィールド[childNodes]に設定する値。
      */
-    public void setChildNodes(final List<blanco.xml.bind.valueobject.BlancoXmlNode> argChildNodes) {
+    public void setChildNodes(final List<BlancoXmlNode> argChildNodes) {
         fChildNodes = argChildNodes;
     }
 
@@ -62,7 +62,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      *
      * @return フィールド[childNodes]から取得した値。
      */
-    public List<blanco.xml.bind.valueobject.BlancoXmlNode> getChildNodes() {
+    public List<BlancoXmlNode> getChildNodes() {
         return fChildNodes;
     }
 
@@ -95,7 +95,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      *
      * @param argPrefixMappings フィールド[prefixMappings]に設定する値。
      */
-    public void setPrefixMappings(final List<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping> argPrefixMappings) {
+    public void setPrefixMappings(final List<BlancoXmlPrefixMapping> argPrefixMappings) {
         fPrefixMappings = argPrefixMappings;
     }
 
@@ -107,7 +107,7 @@ public class BlancoXmlDocument extends BlancoXmlNode {
      *
      * @return フィールド[prefixMappings]から取得した値。
      */
-    public List<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping> getPrefixMappings() {
+    public List<BlancoXmlPrefixMapping> getPrefixMappings() {
         return fPrefixMappings;
     }
 
@@ -199,29 +199,13 @@ public class BlancoXmlDocument extends BlancoXmlNode {
 
         // Name: fChildNodes
         // Type: java.util.List
-        if (this.fChildNodes != null) {
-            final java.util.Iterator<blanco.xml.bind.valueobject.BlancoXmlNode> iterator = this.fChildNodes.iterator();
-            for (; iterator.hasNext();) {
-                blanco.xml.bind.valueobject.BlancoXmlNode loopSource = iterator.next();
-                blanco.xml.bind.valueobject.BlancoXmlNode loopTarget = null;
-                // フィールド[generics]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlNode]です。
-                target.fChildNodes.add(loopTarget);
-            }
-        }
+        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
         // Name: fLocator
         // Type: blanco.xml.bind.valueobject.BlancoXmlLocator
         // フィールド[fLocator]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlLocator]です。
         // Name: fPrefixMappings
         // Type: java.util.List
-        if (this.fPrefixMappings != null) {
-            final java.util.Iterator<blanco.xml.bind.valueobject.BlancoXmlPrefixMapping> iterator = this.fPrefixMappings.iterator();
-            for (; iterator.hasNext();) {
-                blanco.xml.bind.valueobject.BlancoXmlPrefixMapping loopSource = iterator.next();
-                blanco.xml.bind.valueobject.BlancoXmlPrefixMapping loopTarget = null;
-                // フィールド[generics]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlPrefixMapping]です。
-                target.fPrefixMappings.add(loopTarget);
-            }
-        }
+        // フィールド[fPrefixMappings]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlPrefixMapping]です。
         // Name: fVersion
         // Type: java.lang.String
         target.fVersion = this.fVersion;
