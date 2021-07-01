@@ -51,7 +51,7 @@ public class BlancoXmlUnmarshaller {
     /**
      * Generates a Java object from XML.
      * 
-     * 参考: http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/
+     * cf. http://java.sun.com/webservices/docs/1.6/api/javax/xml/bind/
      * Unmarshaller.html
      * 
      * @param fileInput
