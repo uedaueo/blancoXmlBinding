@@ -1,7 +1,7 @@
 /*
  * blanco Framework
  * Copyright (C) 2004-2009 IGA Tosiki
- * 
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -27,7 +27,7 @@ import junit.framework.TestCase;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 
 public class BlancoXmlMarshaller1Test extends TestCase {
-    private static final String TARGET = "build.xml";
+    private static final String TARGET = "pom.xml";
 
     public void testParse() throws Exception {
         final BlancoXmlDocument document = new BlancoXmlUnmarshaller()
