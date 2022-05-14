@@ -5,7 +5,7 @@
 	<groupId>blanco.xml.bind</groupId>
 	<artifactId>blanco-xmlbinding</artifactId>
 	<packaging>jar</packaging>
-	<version>2.1.4</version>
+	<version>2.1.5</version>
 	<name>blanco-xmlbinding</name>
 	<url>https://igapyon.github.io/blancofw-maven2</url>
 
@@ -53,6 +53,12 @@
 
 	<dependencies>
 		<dependency>
+			<groupId>blanco.commons.io</groupId>
+			<artifactId>blanco-commons</artifactId>
+			<version>[2.0,3.0)</version>
+		</dependency>
+
+		<dependency>
 			<groupId>blanco.constants</groupId>
 			<artifactId>blanco-constants</artifactId>
 			<version>[2.0,3.0)</version>
@@ -68,48 +74,6 @@
 			<groupId>blanco.valueobject</groupId>
 			<artifactId>blanco-valueobject</artifactId>
 			<version>[2.0,3.0)</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.apache.poi/poi -->
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi</artifactId>
-			<version>5.2.2</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml -->
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi-ooxml</artifactId>
-			<version>5.2.2</version>
-		</dependency>
-
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi-ooxml-full</artifactId>
-			<version>5.2.2</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.apache.poi/poi-scratchpad -->
-		<dependency>
-			<groupId>org.apache.poi</groupId>
-			<artifactId>poi-scratchpad</artifactId>
-			<version>5.2.2</version>
-		</dependency>
-
-		<!-- just required by xmlbeans' runtime. -->
-		<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
-		<dependency>
-			<groupId>org.apache.logging.log4j</groupId>
-			<artifactId>log4j-core</artifactId>
-			<version>2.17.2</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.apache.xmlbeans/xmlbeans -->
-		<dependency>
-			<groupId>org.apache.xmlbeans</groupId>
-			<artifactId>xmlbeans</artifactId>
-			<version>5.0.3</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/junit/junit -->
