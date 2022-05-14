@@ -180,12 +180,12 @@ public class BlancoXmlElement extends BlancoXmlNode {
     }
 
     /**
-     * このバリューオブジェクトを指定のターゲットに複写します。
+     * Copies this value object to the specified target.
      *
-     * <P>使用上の注意</P>
+     * <P>Cautions for use</P>
      * <UL>
-     * <LI>オブジェクトのシャロー範囲のみ複写処理対象となります。
-     * <LI>オブジェクトが循環参照している場合には、このメソッドは使わないでください。
+     * <LI>Only the shallow range of the object will be subject to the copying process.
+     * <LI>Do not use this method if the object has a circular reference.
      * </UL>
      *
      * @param target target value object.
@@ -208,9 +208,9 @@ public class BlancoXmlElement extends BlancoXmlNode {
         target.fQName = this.fQName;
         // Name: fAtts
         // Type: java.util.List
-        // フィールド[fAtts]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlAttribute]です。
+        // Field[fAtts] is an unsupported type[java.util.Listblanco.xml.bind.valueobject.BlancoXmlAttribute].
         // Name: fChildNodes
         // Type: java.util.List
-        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
+        // Field[fChildNodes] is an unsupported type[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode].
     }
 }

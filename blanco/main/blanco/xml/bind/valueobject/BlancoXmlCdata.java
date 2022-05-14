@@ -58,12 +58,12 @@ public class BlancoXmlCdata extends BlancoXmlNode {
     }
 
     /**
-     * このバリューオブジェクトを指定のターゲットに複写します。
+     * Copies this value object to the specified target.
      *
-     * <P>使用上の注意</P>
+     * <P>Cautions for use</P>
      * <UL>
-     * <LI>オブジェクトのシャロー範囲のみ複写処理対象となります。
-     * <LI>オブジェクトが循環参照している場合には、このメソッドは使わないでください。
+     * <LI>Only the shallow range of the object will be subject to the copying process.
+     * <LI>Do not use this method if the object has a circular reference.
      * </UL>
      *
      * @param target target value object.
@@ -77,6 +77,6 @@ public class BlancoXmlCdata extends BlancoXmlNode {
 
         // Name: fChildNodes
         // Type: java.util.List
-        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
+        // Field[fChildNodes] is an unsupported type[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode].
     }
 }

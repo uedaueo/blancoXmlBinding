@@ -180,12 +180,12 @@ public class BlancoXmlDocument extends BlancoXmlNode {
     }
 
     /**
-     * このバリューオブジェクトを指定のターゲットに複写します。
+     * Copies this value object to the specified target.
      *
-     * <P>使用上の注意</P>
+     * <P>Cautions for use</P>
      * <UL>
-     * <LI>オブジェクトのシャロー範囲のみ複写処理対象となります。
-     * <LI>オブジェクトが循環参照している場合には、このメソッドは使わないでください。
+     * <LI>Only the shallow range of the object will be subject to the copying process.
+     * <LI>Do not use this method if the object has a circular reference.
      * </UL>
      *
      * @param target target value object.
@@ -199,13 +199,13 @@ public class BlancoXmlDocument extends BlancoXmlNode {
 
         // Name: fChildNodes
         // Type: java.util.List
-        // フィールド[fChildNodes]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode]です。
+        // Field[fChildNodes] is an unsupported type[java.util.Listblanco.xml.bind.valueobject.BlancoXmlNode].
         // Name: fLocator
         // Type: blanco.xml.bind.valueobject.BlancoXmlLocator
-        // フィールド[fLocator]はサポート外の型[blanco.xml.bind.valueobject.BlancoXmlLocator]です。
+        // Field[fLocator] is an unsupported type[blanco.xml.bind.valueobject.BlancoXmlLocator].
         // Name: fPrefixMappings
         // Type: java.util.List
-        // フィールド[fPrefixMappings]はサポート外の型[java.util.Listblanco.xml.bind.valueobject.BlancoXmlPrefixMapping]です。
+        // Field[fPrefixMappings] is an unsupported type[java.util.Listblanco.xml.bind.valueobject.BlancoXmlPrefixMapping].
         // Name: fVersion
         // Type: java.lang.String
         target.fVersion = this.fVersion;
