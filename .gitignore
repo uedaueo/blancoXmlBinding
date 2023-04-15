@@ -2,6 +2,7 @@
 .classpath
 .project
 .idea
+.vscode
 .DS_Store
 *.iml
 /bin/

@@ -23,12 +23,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 
-public class BlancoXmlMarshaller1Test extends TestCase {
+public class BlancoXmlMarshaller1Test {
     private static final String TARGET = "pom.xml";
 
+    @Test
     public void testParse() throws Exception {
         final BlancoXmlDocument document = new BlancoXmlUnmarshaller()
                 .unmarshal(new File(TARGET));

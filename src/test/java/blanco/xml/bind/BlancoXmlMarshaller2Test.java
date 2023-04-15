@@ -21,14 +21,17 @@ package blanco.xml.bind;
 
 import java.io.File;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import blanco.xml.bind.valueobject.BlancoXmlAttribute;
 import blanco.xml.bind.valueobject.BlancoXmlCdata;
 import blanco.xml.bind.valueobject.BlancoXmlCharacters;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 import blanco.xml.bind.valueobject.BlancoXmlElement;
 
-public class BlancoXmlMarshaller2Test extends TestCase {
+public class BlancoXmlMarshaller2Test {
+
+    @Test
     public void testParse() throws Exception {
         final BlancoXmlDocument document = new BlancoXmlDocument();
 

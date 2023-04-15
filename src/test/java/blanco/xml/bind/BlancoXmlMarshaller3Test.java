@@ -21,13 +21,14 @@ package blanco.xml.bind;
 
 import java.io.File;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import blanco.xml.bind.valueobject.BlancoXmlAttribute;
 import blanco.xml.bind.valueobject.BlancoXmlCharacters;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 import blanco.xml.bind.valueobject.BlancoXmlElement;
 
-public class BlancoXmlMarshaller3Test extends TestCase {
+public class BlancoXmlMarshaller3Test {
     /**
      * A quick test showed that the limit was about 80,000 with the default value of Eclipse 3.1.1. <br>
      * May 3rd, 2006: The size of the XML file is 6,617,914 bytes (based on JDK 1.4.2).
@@ -36,6 +37,7 @@ public class BlancoXmlMarshaller3Test extends TestCase {
 
     // private static final int COUNT = 10;
 
+    @Test
     public void testParse() throws Exception {
         BlancoXmlDocument document = new BlancoXmlDocument();
 
