@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AAA abc="value"><DEF>This is a value.<![CDATA[The value in CDATA.]]>This is a value.</DEF></AAA>

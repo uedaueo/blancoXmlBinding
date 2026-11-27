@@ -20,6 +20,7 @@
 package blanco.xml.bind;
 
 import java.io.File;
+import java.io.InputStream;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,6 +28,12 @@ import blanco.xml.bind.valueobject.BlancoXmlAttribute;
 import blanco.xml.bind.valueobject.BlancoXmlCharacters;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 import blanco.xml.bind.valueobject.BlancoXmlElement;
+import org.xmlunit.builder.DiffBuilder;
+import org.xmlunit.builder.Input;
+import org.xmlunit.diff.Diff;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class BlancoXmlMarshaller3Test {
     /**
@@ -78,8 +85,8 @@ public class BlancoXmlMarshaller3Test {
         System.out.println("Data structure construction completed.");
 
         new File("./tmp").mkdirs();
-        new BlancoXmlMarshaller().marshal(document, new File(
-                "./tmp/BlancoXmlMarshaller3Test.xml"));
+        final File actualFile = new File("./tmp/BlancoXmlMarshaller3Test.xml");
+        new BlancoXmlMarshaller().marshal(document, actualFile);
 
         System.out.println("Data structure saving completed.");
 
@@ -94,5 +101,22 @@ public class BlancoXmlMarshaller3Test {
         // System.out.println(documentRead);
 
         System.out.println("Data structure reading completed.");
+
+        // ここから検証
+        final String resourcePath = "/expected/" + actualFile.getName();
+        try (final InputStream expectedStream = getClass().getResourceAsStream(resourcePath)) {
+            assertNotNull(expectedStream, "期待値ファイルが見つかりません: " + resourcePath);
+
+            final Diff diff = DiffBuilder.compare(Input.fromStream(expectedStream))
+                    .withTest(Input.fromFile(actualFile))
+                    .ignoreWhitespace()   // SAX書き出しによるインデント・改行の差異を無視
+                    .ignoreComments()     // コメントの差異を無視（厳密に比較したい場合は削除）
+                    .checkForIdentical()  // 論理構造・属性・値が完全に一致するか検証
+                    .build();
+
+            // 差分がある場合、具体的な箇所をメッセージに出力して失敗させる
+            assertFalse(diff.hasDifferences(), () -> "XMLの論理構造が一致しません:\n" + diff.toString());
+        }
+
     }
 }

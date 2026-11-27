@@ -21,11 +21,17 @@ package blanco.xml.bind;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 
 import org.junit.jupiter.api.Test;
+import org.xmlunit.builder.DiffBuilder;
+import org.xmlunit.builder.Input;
+import org.xmlunit.diff.Diff;
 
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BlancoXmlMarshaller1Test {
     private static final String TARGET = "pom.xml";
@@ -42,10 +48,27 @@ public class BlancoXmlMarshaller1Test {
         System.out.println(document);
 
         new File("./tmp").mkdirs();
-        final OutputStream outStream = new FileOutputStream(
-                "./tmp/BlancoXmlMarshaller1Test.xml");
-        new BlancoXmlMarshaller().marshal(document, outStream);
-        outStream.flush();
-        outStream.close();
+        final File actualFile = new File("./tmp/BlancoXmlMarshaller1Test.xml");
+        try (final OutputStream outStream = new FileOutputStream(actualFile)) {
+            new BlancoXmlMarshaller().marshal(document, outStream);
+            outStream.flush();
+        }
+
+        // ここから検証
+        final String resourcePath = "/expected/" + actualFile.getName();
+        try (final InputStream expectedStream = getClass().getResourceAsStream(resourcePath)) {
+            assertNotNull(expectedStream, "期待値ファイルが見つかりません: " + resourcePath);
+
+            final Diff diff = DiffBuilder.compare(Input.fromStream(expectedStream))
+                    .withTest(Input.fromFile(actualFile))
+                    .ignoreWhitespace()   // SAX書き出しによるインデント・改行の差異を無視
+                    .ignoreComments()     // コメントの差異を無視（厳密に比較したい場合は削除）
+                    .checkForIdentical()  // 論理構造・属性・値が完全に一致するか検証
+                    .build();
+
+            // 差分がある場合、具体的な箇所をメッセージに出力して失敗させる
+            assertFalse(diff.hasDifferences(), () -> "XMLの論理構造が一致しません: pom.xml を書き換えた場合は test/resources/expeted ファイルを更新してください :\n" + diff.toString());
+        }
+
     }
 }

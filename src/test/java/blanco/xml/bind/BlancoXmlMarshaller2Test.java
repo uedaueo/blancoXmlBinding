@@ -20,6 +20,7 @@
 package blanco.xml.bind;
 
 import java.io.File;
+import java.io.InputStream;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +29,11 @@ import blanco.xml.bind.valueobject.BlancoXmlCdata;
 import blanco.xml.bind.valueobject.BlancoXmlCharacters;
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 import blanco.xml.bind.valueobject.BlancoXmlElement;
+import org.xmlunit.builder.DiffBuilder;
+import org.xmlunit.builder.Input;
+import org.xmlunit.diff.Diff;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BlancoXmlMarshaller2Test {
 
@@ -62,8 +68,21 @@ public class BlancoXmlMarshaller2Test {
         element2.getChildNodes().add(characters);
 
         new File("./tmp").mkdirs();
-        new BlancoXmlMarshaller().marshal(document, new File(
-                "./tmp/BlancoXmlMarshaller2Test.xml"));
+        final File actualFile = new File("./tmp/BlancoXmlMarshaller2Test.xml");
+        new BlancoXmlMarshaller().marshal(document, actualFile);
 
+        // --- ここから論理的等価性の検証 ---
+        final String resourcePath = "/expected/" + actualFile.getName();
+        try (final InputStream expectedStream = getClass().getResourceAsStream(resourcePath)) {
+            assertNotNull(expectedStream, "期待値ファイルが見つかりません: " + resourcePath);
+
+            final Diff diff = DiffBuilder.compare(Input.fromStream(expectedStream))
+                    .withTest(Input.fromFile(actualFile))
+                    .ignoreWhitespace()
+                    .checkForIdentical()
+                    .build();
+
+            assertFalse(diff.hasDifferences(), () -> "XMLの論理構造が一致しません:\n" + diff.toString());
+        }
     }
 }
