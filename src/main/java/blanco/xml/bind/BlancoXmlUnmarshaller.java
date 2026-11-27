@@ -25,7 +25,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.logging.Logger;
-
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParserFactory;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
@@ -36,8 +37,6 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXNotRecognizedException;
 import org.xml.sax.XMLReader;
-import org.xml.sax.helpers.XMLReaderFactory;
-
 import blanco.xml.bind.valueobject.BlancoXmlDocument;
 
 /**
@@ -115,8 +114,10 @@ public class BlancoXmlUnmarshaller {
             // We want to control the settings of the XML parser, so we prioritize using XMLReader.
             XMLReader reader = null;
             try {
-                reader = XMLReaderFactory.createXMLReader();
-            } catch (SAXException e) {
+                SAXParserFactory factory = SAXParserFactory.newInstance();
+                factory.setNamespaceAware(true); // importan! enable namespace
+                reader = factory.newSAXParser().getXMLReader();
+            } catch (ParserConfigurationException | SAXException e) {
                 Logger.getLogger("blanco.xml.bind").fine(
                         "Failed to get XMLReader: " + e.toString());
 
