@@ -34,7 +34,7 @@ import blanco.xml.bind.valueobject.BlancoXmlDocument;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BlancoXmlMarshaller1Test {
-    private static final String TARGET = "pom.xml";
+    private static final String TARGET = "src/test/resources/samples/pom.xml";
 
     @Test
     public void testParse() throws Exception {
